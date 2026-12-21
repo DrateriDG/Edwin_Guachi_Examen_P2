@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registro de vuelos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Registro de vuelos</h1><button id="nuevo">Registrar vuelo</button></header>
+<main>
+  <section id="stats" aria-label="Estadísticas"></section>
+  <form id="filtros">
+    <label>Origen<input name="origen" maxlength="3" placeholder="UIO"></label>
+    <label>Destino<input name="destino" maxlength="3" placeholder="GYE"></label>
+    <label>Estado<select name="estado"><option value="">Todos</option></select></label>
+    <label>Desde<input type="date" name="desde"></label>
+    <label>Hasta<input type="date" name="hasta"></label>
+    <button>Buscar</button><button type="reset" class="sec">Limpiar</button>
+  </form>
+  <p id="msg" role="status"></p>
+  <div id="spinner" hidden></div>
+  <div class="tabla"><table>
+    <thead><tr><th>Vuelo</th><th>Aerolínea</th><th>Ruta</th><th>Salida</th><th>Llegada</th><th>Estado</th><th>Capacidad</th><th>Precio</th><th>Acciones</th></tr></thead>
+    <tbody id="filas"></tbody>
+  </table></div>
+  <nav><button id="ant" class="sec">Anterior</button><span id="pagina"></span><button id="sig" class="sec">Siguiente</button></nav>
+</main>
+<dialog id="dialogo">
+  <form id="vuelo" novalidate>
+    <h2 id="titulo"></h2>
+    <label>Número de vuelo<input name="numero_vuelo" maxlength="6" placeholder="LA1234"></label>
+    <label>Aerolínea<input name="aerolinea" maxlength="60"></label>
+    <label>Origen<input name="origen" maxlength="3"></label>
+    <label>Destino<input name="destino" maxlength="3"></label>
+    <label>Salida<input type="datetime-local" name="fecha_salida"></label>
+    <label>Llegada<input type="datetime-local" name="fecha_llegada"></label>
+    <label>Estado<select name="estado"></select></label>
+    <label>Capacidad<input type="number" name="capacidad" min="1"></label>
+    <label>Precio base (USD)<input type="number" name="precio_base" min="0" step="0.01"></label>
+    <p id="errores" role="alert"></p>
+    <button>Guardar vuelo</button><button type="button" id="cerrar" class="sec">Cancelar</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
