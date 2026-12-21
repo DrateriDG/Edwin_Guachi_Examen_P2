@@ -10,4 +10,5 @@ module.exports = mysql.createPool({
   database: process.env.DB_NAME,
   connectionLimit: 10,
   dateStrings: true,
+  allowPublicKeyRetrieval: true,
 });
